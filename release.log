@@ -1,0 +1,22 @@
+Release History – Health Check Application
+
+Release 1:
+Version: 1.0.0
+Image: health:1.0.0
+Action: Initial deployment
+Result: PASS
+Status: Healthy
+
+Release 2:
+Version: 1.1.0
+Image: health:1.1.0
+Action: New release deployment
+Result: PASS
+Status: Healthy
+
+Rollback:
+Version: 1.0.0
+Image: health:1.0.0
+Action: Restored previous release
+Result: PASS
+Status: Healthy
