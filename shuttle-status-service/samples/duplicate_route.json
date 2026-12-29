@@ -1,0 +1,14 @@
+[
+  {
+    "route": "A",
+    "state": "On time",
+    "updated_at": "2026-12-29T10:00:00+05:30",
+    "version": 1
+  },
+  {
+    "route": "A",
+    "state": "Delayed",
+    "updated_at": "2026-12-29T10:30:00+05:30",
+    "version": 2
+  }
+]
