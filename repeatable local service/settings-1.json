@@ -1,0 +1,4 @@
+{
+    "port": 8000,
+    "public_folder": "public-v1"
+}

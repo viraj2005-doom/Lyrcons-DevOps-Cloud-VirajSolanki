@@ -1,0 +1,11 @@
+{
+    "version": "Version 2",
+    "service": "Campus Shuttle",
+    "routes": [
+        "Route A",
+        "Route B",
+        "Route C",
+        "Route D"
+    ],
+    "status": "Operational"
+}
