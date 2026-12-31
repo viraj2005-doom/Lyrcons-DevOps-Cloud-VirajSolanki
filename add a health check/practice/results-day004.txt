@@ -1,0 +1,89 @@
+2026-12-31T16:01:30.743102+05:30 3.11.6 (tags/v3.11.6:8b6ee5b, Oct  2 2023, 14:57:12) [MSC v.1935 64 bit (AMD64)]
+
+Stopped | expected 1 | python health.py
+http://127.0.0.1:8014/status.json
+Attempt 1 at +0.000s, took 2.116s: Connection or timeout failure: <urlopen error timed out>
+Total 2.116s, exit 1
+Observed exit 1
+
+Missing file before startup | expected 1 | python start.py
+Cannot start: missing A:\devops docs\lyrcon tasks\002_devops_cloud\add a health check\practice\public\status.json
+Observed exit 1
+
+Delayed startup | expected 0 | python health.py --retry
+Server running at http://127.0.0.1:8014
+Serving folder: A:\devops docs\lyrcon tasks\002_devops_cloud\add a health check\practice\public
+Press CTRL+C to stop.
+127.0.0.1 - - [31/Dec/2026 16:01:48] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+Attempt 1 at +0.000s, took 2.069s: Connection or timeout failure: <urlopen error timed out>
+Attempt 2 at +3.070s, took 2.014s: Connection or timeout failure: <urlopen error timed out>
+HTTP 200
+Attempt 3 at +6.084s, took 0.295s: Ready: routes A-F are valid and fresh
+Total 6.379s, exit 0
+Observed exit 0
+
+Healthy | expected 0 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:50] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.065s: Ready: routes A-F are valid and fresh
+Total 0.065s, exit 0
+Observed exit 0
+
+Missing while running | expected 2 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:51] code 404, message File not found
+127.0.0.1 - - [31/Dec/2026 16:01:51] "GET /status.json HTTP/1.1" 404 -
+http://127.0.0.1:8014/status.json
+HTTP 404
+Attempt 1 at +0.000s, took 0.033s: Missing status.json
+Total 0.033s, exit 2
+Observed exit 2
+
+Restored | expected 0 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:52] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.050s: Ready: routes A-F are valid and fresh
+Total 0.050s, exit 0
+Observed exit 0
+
+broken | expected 3 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:53] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.025s: Malformed JSON: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+Total 0.025s, exit 3
+Observed exit 3
+
+empty | expected 4 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:54] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.043s: Empty route list
+Total 0.044s, exit 4
+Observed exit 4
+
+duplicate | expected 4 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:55] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.060s: row 6: route 'B' repeats row 2
+Total 0.061s, exit 4
+Observed exit 4
+
+old | expected 5 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:57] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.255s: Stale timestamp on route F
+Total 0.255s, exit 5
+Observed exit 5
+
+Normal again | expected 0 | python health.py
+127.0.0.1 - - [31/Dec/2026 16:01:57] "GET /status.json HTTP/1.1" 200 -
+http://127.0.0.1:8014/status.json
+HTTP 200
+Attempt 1 at +0.000s, took 0.042s: Ready: routes A-F are valid and fresh
+Total 0.042s, exit 0
+Observed exit 0

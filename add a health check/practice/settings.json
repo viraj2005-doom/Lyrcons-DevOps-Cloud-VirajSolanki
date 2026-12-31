@@ -1,0 +1,5 @@
+{
+    "port": 8014,
+    "public_folder": "public",
+    "max_age_minutes": 60
+}
