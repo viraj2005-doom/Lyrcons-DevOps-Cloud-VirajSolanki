@@ -1,0 +1,38 @@
+[
+  {
+    "route": "A",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  },
+  {
+    "route": "B",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  },
+  {
+    "route": "C",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  },
+  {
+    "route": "D",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  },
+  {
+    "route": "E",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  },
+  {
+    "route": "F",
+    "state": "On time",
+    "updated_at": "2027-01-01T09:50:49.931039+00:00",
+    "version": 1
+  }
+]
